@@ -63,8 +63,19 @@
                     <TextBlock Text="Search:"
                                VerticalAlignment="Center"
                                Margin="0,0,5,0" />
+
                     <TextBox Width="200"
-                             Margin="0,0,10,0" />
+                             Margin="0,0,10,0"
+                             Text="{Binding VM.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding VM.SearchCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+
+                    <ui:Button Content="Search"
+                               Icon="{ui:SymbolIcon Search24}"
+                               Command="{Binding VM.SearchCommand, Mode=OneWay}"
+                               Margin="0,0,10,0" />
 
                     <GroupBox Header="{resx:Localization PreviewMode}"
                               Margin="0,10,0,0">
@@ -76,7 +87,7 @@
                                          IsChecked="{Binding VM.PreviewMode, Mode=TwoWay, Converter={StaticResource RadioButtonConverter}, ConverterParameter=Image}" />
                         </WrapPanel>
                     </GroupBox>
-                    
+
                     <GroupBox Header="{resx:Localization PreviewModeListImageMode}"
                               Margin="0,10,0,0">
                         <WrapPanel Orientation="Horizontal"
@@ -89,7 +100,7 @@
                                          IsChecked="{Binding VM.PreviewModeListImageMode, Mode=TwoWay, Converter={StaticResource RadioButtonConverter}, ConverterParameter=VisibleWhenSelected}" />
                         </WrapPanel>
                     </GroupBox>
-                    
+
                 </StackPanel>
 
             </Expander>
@@ -104,14 +115,18 @@
                              SelectedItem="{Binding VM.SelectedItem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
-                        --><!-- Arrange items left-to-right, wrapping downward --><!--
+                        -->
+            <!-- Arrange items left-to-right, wrapping downward -->
+            <!--
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel />
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
 
-                        --><!-- Display ONLY the image for each item in the list --><!--
+                        -->
+            <!-- Display ONLY the image for each item in the list -->
+            <!--
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="10">
@@ -148,7 +163,7 @@
 
                 <ScrollViewer Grid.Column="0"
                               Visibility="{Binding VM.PreviewMode, Mode=OneWay, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=Image}">
-                    
+
                     <ListBox ItemsSource="{Binding VM.PreviewItems, UpdateSourceTrigger=PropertyChanged}"
                              SelectedItem="{Binding VM.SelectedItem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -183,9 +198,9 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                
+
                 </ScrollViewer>
-                
+
                 <DataGrid Grid.Column="0"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
@@ -193,7 +208,7 @@
                           ItemsSource="{Binding VM.PreviewItems, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           RowDetailsVisibilityMode="{Binding VM.RowDetailsVisibilityMode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           Visibility="{Binding VM.PreviewMode, Mode=OneWay, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=List}">
-                   
+
                     <DataGrid.Resources>
                         <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
                                          Color="LightGray" />
@@ -207,7 +222,7 @@
                                     Value="3,3,3,3" />
                         </Style>
                     </DataGrid.CellStyle>
-                    
+
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{resx:Localization propItemCode}"
                                             Binding="{Binding ItemCode}" />
@@ -264,10 +279,38 @@
                                     BorderBrush="#DDD"
                                     BorderThickness="0,1,0,1"
                                     Height="200"
-                                    HorizontalAlignment="Left">
-                                <Image Source="{Binding ImagePath, 
-                                                Mode=OneWay,
-                                                Converter={StaticResource FileToImageConverter}}" />
+                                    HorizontalAlignment="Stretch">
+                                <!-- Replaced StackPanel with Grid to allow proportional height allocation -->
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <!-- Rows 0 and 1 take only the height their text requires -->
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <!-- Row 2 fills 100% of the remaining vertical space -->
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" 
+                                               Text="Item Description"
+                                               HorizontalAlignment="Left"
+                                               FontWeight="Bold"/>
+
+                                    <TextBlock Grid.Row="1" 
+                                               Text="{Binding ItemDescription, Mode=OneWay}"
+                                               HorizontalAlignment="Left"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10"/>          
+                                    <!-- Added bottom margin for spacing -->
+
+                                    <!-- Image now fills the remaining height in Row 2 -->
+                                    <Image Grid.Row="2" 
+                                           Source="{Binding ImagePath, Mode=OneWay, Converter={StaticResource FileToImageConverter}}"
+                                           Stretch="Uniform"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Stretch"/>
+
+                                </Grid>
+
                             </Border>
                         </DataTemplate>
                     </DataGrid.RowDetailsTemplate>
@@ -286,7 +329,7 @@
                 <TabControl Grid.Column="2">
                     <TabItem Header="Item Stock History">
                         <ScrollViewer HorizontalScrollBarVisibility="Visible">
-                            
+
                             <DataGrid AutoGenerateColumns="False"
                                       IsReadOnly="True"
                                       ItemsSource="{Binding VM.PreviewItemCalcs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -308,7 +351,7 @@
                                                 Value="Right" />
                                     </Style>
                                 </DataGrid.CellStyle>
-                            
+
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{resx:Localization propItemCalcDate}"
                                                         Binding="{Binding CalcDate, StringFormat='dd/MM/yyyy'}" />
@@ -335,23 +378,48 @@
                                                         Binding="{Binding IAQty,StringFormat=N0}" />
 
                                 </DataGrid.Columns>
-                            
+
                             </DataGrid>
-                            
+
                         </ScrollViewer>
-                        
-                    </TabItem>
-                    
-                    <TabItem Header="Image">
-                        <Image Source="{Binding
-                                        VM.SelectedItem.ImagePath, 
-                                        Mode=OneWay,
-                                        Converter={StaticResource FileToImageConverter}}" />
 
                     </TabItem>
-                    
+
+                    <TabItem Header="Image">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <!-- Rows 0 and 1 take only the height their text requires -->
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <!-- Row 2 fills 100% of the remaining vertical space -->
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" 
+                                               Text="Item Description"
+                                               HorizontalAlignment="Left"
+                                               FontWeight="Bold"/>
+
+                            <TextBlock Grid.Row="1" 
+                                               Text="{Binding VM.SelectedItem.ItemDescription, Mode=OneWay}"
+                                               HorizontalAlignment="Left"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10"/>
+                            <!-- Added bottom margin for spacing -->
+
+                            <!-- Image now fills the remaining height in Row 2 -->
+                            <Image Grid.Row="2" 
+                                           Source="{Binding VM.SelectedItem.ImagePath, Mode=OneWay, Converter={StaticResource FileToImageConverter}}"
+                                           Stretch="Uniform"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Stretch"/>
+
+                        </Grid>
+                        
+                    </TabItem>
+
                 </TabControl>
-                
+
             </Grid>
 
             <ItemsControl ItemsSource="{Binding VM.PageList}"

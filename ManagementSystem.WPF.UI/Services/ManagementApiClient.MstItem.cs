@@ -79,7 +79,7 @@ namespace ManagementSystem.WPF.UI.Services
 
         public async Task<ServiceActionResult> GetAllMstItemImagesAsync(CancellationToken cancellationToken = default)
         {
-            SetHttpClientLanguage();
+             SetHttpClientLanguage();
 
             ServiceActionResult actionResult = new ServiceActionResult();
             try

@@ -50,6 +50,11 @@ namespace ManagementSystem.DataServices.Service
                     pageFilter = new PageFilterMstItem();
                 }
 
+                // Normalize nulls so the SQL filters never evaluate to NULL
+                pageFilter.Keyword ??= string.Empty;
+                pageFilter.ItemCode ??= string.Empty;
+                pageFilter.ItemName ??= string.Empty;
+                pageFilter.ItemDescription ??= string.Empty;
                 pageFilter.PageIndex = pageIndex;
 
                 string query = @"
@@ -63,6 +68,8 @@ DECLARE @RecordPerPage INT = 20
 
 DECLARE @OffsetRows INT = (@PageIndex - 1) * @RecordPerPage;
 
+IF @Keyword <> ''
+	SET @Keyword = '%' + @Keyword + '%';
 IF @ItemCode <> ''
 	SET @ItemCode = '%' + @ItemCode + '%';
 IF @ItemName <> ''
@@ -72,9 +79,10 @@ IF @ItemDescription <> ''
 
 SELECT I.*
 FROM MstItem I
-WHERE (@ItemCode = '' OR (@ItemCode <> '' AND I.ItemCode LIKE @ItemCode))
-AND (@ItemName = '' OR (@ItemName <> '' AND I.ItemName LIKE @ItemName))
-AND (@ItemDescription = '' OR (@ItemDescription <> '' AND I.ItemDescription LIKE @ItemDescription))
+WHERE (@Keyword = '' OR I.ItemCode LIKE @Keyword OR I.ItemName LIKE @Keyword OR I.ItemDescription LIKE @Keyword)
+AND (@ItemCode = '' OR I.ItemCode LIKE @ItemCode)
+AND (@ItemName = '' OR I.ItemName LIKE @ItemName)
+AND (@ItemDescription = '' OR I.ItemDescription LIKE @ItemDescription)
 ORDER BY I.CreatedAt DESC
 OFFSET @OffsetRows ROWS
 FETCH NEXT @RecordPerPage ROWS ONLY

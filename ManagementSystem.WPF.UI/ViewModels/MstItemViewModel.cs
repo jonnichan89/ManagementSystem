@@ -148,6 +148,51 @@ public partial class MstItemViewModel : BaseListViewModel<MstItem>
         await RefreshListDataAsync(true);
     }
 
+    [ObservableProperty]
+    private string _searchText = string.Empty;
+
+    [RelayCommand]
+    private async Task Search()
+    {
+        string keyword = (SearchText ?? string.Empty).Trim();
+
+        // Reset paging so the results always start at page 1
+        _currentPage = 1;
+        _pageList.Clear();
+
+        if (string.IsNullOrEmpty(keyword))
+        {
+            // Empty search: go back to the full cached list
+            await RefreshListDataAsync(false);
+            return;
+        }
+
+        try
+        {
+            var filter = new PageFilterMstItem { Keyword = keyword };
+            ServiceActionResult<MstItem> actionResult = await _apiClient.GetMstItemsAsync(1, filter);
+
+            if (!actionResult.ActionIsSuccess)
+            {
+                await _contentDialogService.ShowAlertAsync(
+                    string.Format(TranslationSource.Instance["messageTitleLoadListData"] ?? string.Empty, _title),
+                    actionResult.ErrorMessage,
+                    TranslationSource.Instance["dialogButtonOK"] ?? string.Empty);
+                return;
+            }
+
+            _items = actionResult.ActionResult ?? Array.Empty<MstItem>();
+            RefreshPreviewItems(null);
+        }
+        catch (Exception ex)
+        {
+            await _contentDialogService.ShowAlertAsync(
+                string.Format(TranslationSource.Instance["messageTitleLoadListData"] ?? string.Empty, _title),
+                ex.Message,
+                TranslationSource.Instance["dialogButtonOK"] ?? string.Empty);
+        }
+    }
+
     #region Paging
 
     //[ObservableProperty]

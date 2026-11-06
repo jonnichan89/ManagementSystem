@@ -229,7 +229,7 @@ namespace ManagementSystem.Controllers
 
         [Route("page/{pageId}")]
         [HttpGet]
-        public async Task<ActionResult<ServiceActionResult>> GetPage([FromRoute] int pageId, [FromForm] PageFilterMstItem? pageFilter)
+        public async Task<ActionResult<ServiceActionResult>> GetPage([FromRoute] int pageId, [FromBody] PageFilterMstItem? pageFilter)
         {
             ServiceActionResult result = new ServiceActionResult();
 
@@ -246,6 +246,25 @@ namespace ManagementSystem.Controllers
 
             return Ok(result);
         }
+        //[Route("page/{pageId}")]
+        //[HttpGet]
+        //public async Task<ActionResult<ServiceActionResult>> GetPage([FromRoute] int pageId, [FromForm] PageFilterMstItem? pageFilter)
+        //{
+        //    ServiceActionResult result = new ServiceActionResult();
+
+        //    try
+        //    {
+        //        result.ActionResult = await _itemService.GetMstItems(pageId, pageFilter);
+        //        result.ActionIsSuccess = true;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        result.ActionIsSuccess = false;
+        //        result.ErrorMessage = ExceptionHelper.GetErrorMessage(ex, true);
+        //    }
+
+        //    return Ok(result);
+        //}
 
         [Route("{itemId}")]
         [HttpGet]
