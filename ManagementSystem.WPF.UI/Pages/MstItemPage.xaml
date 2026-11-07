@@ -274,8 +274,7 @@
                     <!-- Collapsible Accordion Content Pannel -->
                     <DataGrid.RowDetailsTemplate>
                         <DataTemplate>
-                            <Border Background="#F4F4F4"
-                                    Padding="15"
+                            <Border Padding="15"
                                     BorderBrush="#DDD"
                                     BorderThickness="0,1,0,1"
                                     Height="200"
