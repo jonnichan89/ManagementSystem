@@ -2,6 +2,7 @@
 using ManagementSystem.WPF.UI.Pages.ToInherit;
 using ManagementSystem.WPF.UI.Services.ServiceInterfaces;
 using ManagementSystem.WPF.UI.ViewModels.ToInherit;
+using System.Runtime.Serialization;
 
 namespace ManagementSystem.WPF.UI.Pages
 {
@@ -186,5 +187,35 @@ namespace ManagementSystem.WPF.UI.Pages
 
         #endregion
 
+        #region Numeric Formatter
+
+        ValidateNumberFormatter1 formatter;
+        ValidateNumberFormatter1 materialFormatter;
+
+        private void SetNumberFormatter(NumberBox numberBox, ValidateNumberFormatter1 formatter)
+        {
+            numberBox.NumberFormatter = formatter;
+            numberBox.InvalidateProperty(NumberBox.ValueProperty);
+            numberBox.InvalidateProperty(NumberBox.TextProperty);
+        }
+
+        private void MaterialCurrencyRadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            FormatNumericDisplay();
+        }
+
+        private void FormatNumericDisplay()
+        {
+            if (materialFormatter == null)
+            {
+                materialFormatter = new ValidateNumberFormatter1(VM.Data.MaterialCurrencyId);
+            }
+            materialFormatter.CurrencyId = VM.Data.MaterialCurrencyId;
+
+            // Detail
+            SetNumberFormatter(MaterialPriceNUD, materialFormatter);
+        }
+
+        #endregion
     }
 }

@@ -15,7 +15,8 @@
                 <ui:ControlsDictionary />
 
                 <ResourceDictionary>
-                    <Style TargetType="{x:Type C:DetailContentDialog}" BasedOn="{StaticResource {x:Type controls:ContentDialog}}">
+                    <Style TargetType="{x:Type C:DetailContentDialog}" 
+                           BasedOn="{StaticResource {x:Type controls:ContentDialog}}">
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type C:DetailContentDialog}">
@@ -23,7 +24,7 @@
                                           Focusable="False">
 
                                         <ScrollViewer>
-                                        <Border x:Name="MainBorder"
+                                            <Border x:Name="MainBorder"
                                                 Margin="{TemplateBinding DialogMargin}"
                                                 Background="{TemplateBinding Background}"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -31,46 +32,39 @@
                                                 CornerRadius="{TemplateBinding Border.CornerRadius}"
                                                 Focusable="False"
                                                 Opacity="1">
-                                            <Border.Effect>
-                                                <DropShadowEffect BlurRadius="30"
+                                                <Border.Effect>
+                                                    <DropShadowEffect BlurRadius="30"
                                                                   Direction="0"
                                                                   Opacity="0.4"
                                                                   ShadowDepth="0"
                                                                   Color="#202020" />
-                                            </Border.Effect>
+                                                </Border.Effect>
 
-                                            <Grid Focusable="False">
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="*" />
-                                                    <RowDefinition Height="Auto" />
-                                                </Grid.RowDefinitions>
-                                                <Border Background="{DynamicResource ContentDialogTopOverlay}"
+                                                <Grid Focusable="False">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Border Background="{DynamicResource ContentDialogTopOverlay}"
                                                         CornerRadius="{StaticResource DialogOverlayCornerRadius}" />
-                                                <Grid Grid.Row="0" x:Name="MainGrid"
+                                                    <Grid Grid.Row="0" x:Name="MainGrid"
                                                       Margin="24,10"
                                                       Focusable="False">
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="*" />
-                                                    </Grid.RowDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="*" />
+                                                        </Grid.RowDefinitions>
 
-                                                    <ContentPresenter x:Name="TitleContentPresenter"
+                                                        <ContentPresenter x:Name="TitleContentPresenter"
                                                                       Grid.Row="0"
                                                                       Margin="0,12,0,0"
                                                                       Content="{TemplateBinding Title}"
                                                                       ContentTemplate="{TemplateBinding TitleTemplate}"
                                                                       TextBlock.FontSize="10"
                                                                       TextBlock.FontWeight="SemiBold">
-                                                        <!--<ContentPresenter.Resources>
-                                                            <Style BasedOn="{StaticResource {x:Type TextBlock}}"
-                                                                   TargetType="{x:Type TextBlock}">
-                                                                <Setter Property="TextWrapping"
-                                                                        Value="WrapWithOverflow" />
-                                                            </Style>
-                                                        </ContentPresenter.Resources>-->
-                                                    </ContentPresenter>
+                                                        </ContentPresenter>
 
-                                                    <controls:PassiveScrollViewer x:Name="PART_ContentScroll"
+                                                        <controls:PassiveScrollViewer x:Name="PART_ContentScroll"
                                                                                   Grid.Row="1"
                                                                                   Margin="0,10"
                                                                                   Padding="0,0,12,0"
@@ -78,27 +72,25 @@
                                                                                   HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                                                                                   IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
                                                                                   VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
-                                                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                                                           Content="{TemplateBinding Content}"
                                                                           ContentTemplate="{TemplateBinding ContentTemplate}"
                                                                           ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}">
-                                                            <ContentPresenter.Resources>
-                                                                <Style BasedOn="{StaticResource {x:Type TextBlock}}"
-                                                                       TargetType="{x:Type TextBlock}">
-                                                                    <Setter Property="TextWrapping"
-                                                                            Value="WrapWithOverflow" />
-                                                                    <Setter Property="TextAlignment"
-                                                                            Value="Justify" />
-                                                                    <Setter Property="FontSize"
-                                                                            Value="14" />
-                                                                </Style>
-                                                            </ContentPresenter.Resources>
-                                                        </ContentPresenter>
-                                                    </controls:PassiveScrollViewer>
-                                                </Grid>
+                                                                <!--<ContentPresenter.Resources>
+                                                                    <Style TargetType="{x:Type TextBlock}"
+                                                                           BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                                                        <Setter Property="TextWrapping" Value="WrapWithOverflow" />
+                                                                        <Setter Property="TextAlignment" Value="Justify" />
+                                                                        <Setter Property="FontSize" Value="14" />
+                                                                    </Style>
+                                                                </ContentPresenter.Resources>-->
+                                                            </ContentPresenter>
+                                                        </controls:PassiveScrollViewer>
+                                                    </Grid>
 
-                                                <Border Grid.Row="1"
+                                                    <Border Grid.Row="1"
                                                         Padding="{TemplateBinding Padding}"
                                                         HorizontalAlignment="Stretch"
                                                         VerticalAlignment="Bottom"
@@ -109,21 +101,21 @@
                                                         Visibility="{TemplateBinding IsFooterVisible,
                                                                  Converter={StaticResource BoolToVisibilityConverter}}">
 
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition x:Name="PrimaryColumn"
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition x:Name="PrimaryColumn"
                                                                               Width="*" />
-                                                            <ColumnDefinition x:Name="FirstSpacer"
+                                                                <ColumnDefinition x:Name="FirstSpacer"
                                                                               Width="8" />
-                                                            <ColumnDefinition x:Name="SecondaryColumn"
+                                                                <ColumnDefinition x:Name="SecondaryColumn"
                                                                               Width="*" />
-                                                            <ColumnDefinition x:Name="SecondSpacer"
+                                                                <ColumnDefinition x:Name="SecondSpacer"
                                                                               Width="8" />
-                                                            <ColumnDefinition x:Name="CloseColumn"
+                                                                <ColumnDefinition x:Name="CloseColumn"
                                                                               Width="*" />
-                                                        </Grid.ColumnDefinitions>
+                                                            </Grid.ColumnDefinitions>
 
-                                                        <controls:Button Grid.Column="0"
+                                                            <controls:Button Grid.Column="0"
                                                                          HorizontalAlignment="Stretch"
                                                                          Appearance="{TemplateBinding PrimaryButtonAppearance}"
                                                                          Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:ContentDialog}}, Mode=OneTime, Path=TemplateButtonCommand}"
@@ -137,7 +129,7 @@
                                                                          Visibility="{TemplateBinding IsPrimaryButtonVisible,
                                                                          Converter={StaticResource BoolToVisibilityConverter}}" />
 
-                                                        <controls:Button Grid.Column="2"
+                                                            <controls:Button Grid.Column="2"
                                                                          HorizontalAlignment="Stretch"
                                                                          Appearance="{TemplateBinding SecondaryButtonAppearance}"
                                                                          Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:ContentDialog}}, Mode=OneTime, Path=TemplateButtonCommand}"
@@ -151,7 +143,7 @@
                                                                          Visibility="{TemplateBinding IsSecondaryButtonEnabled,
                                                                          Converter={StaticResource BoolToVisibilityConverter}}" />
 
-                                                        <controls:Button Grid.Column="4"
+                                                            <controls:Button Grid.Column="4"
                                                                          HorizontalAlignment="Stretch"
                                                                          Appearance="{TemplateBinding CloseButtonAppearance}"
                                                                          Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:ContentDialog}}, Mode=OneTime, Path=TemplateButtonCommand}"
@@ -162,10 +154,10 @@
                                                                          IsDefault="{TemplateBinding DefaultButton,
                                                                         Converter={StaticResource EnumToBoolConverter},
                                                                         ConverterParameter={x:Static controls:ContentDialogButton.Close}}" />
-                                                    </Grid>
-                                                </Border>
-                                            </Grid>
-                                        </Border>
+                                                        </Grid>
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
                                         </ScrollViewer>
                                     </Grid>
 
@@ -213,7 +205,25 @@
                             </Setter.Value>
                         </Setter>
                     </Style>
+
+                    <Style TargetType="{x:Type Menu}"
+                           BasedOn="{StaticResource {x:Type Menu}}">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </Style>
+
+                    <Style TargetType="{x:Type MenuItem}"
+                           BasedOn="{StaticResource {x:Type MenuItem}}">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </Style>
+                    <Style TargetType="{x:Type TextBlock}"
+                           BasedOn="{StaticResource {x:Type TextBlock}}">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <Setter Property="TextWrapping" Value="WrapWithOverflow" />
+                        <Setter Property="TextAlignment" Value="Justify" />
+                        <Setter Property="FontSize" Value="14" />
+                    </Style>
                 </ResourceDictionary>
+
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

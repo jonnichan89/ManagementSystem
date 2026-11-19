@@ -95,6 +95,7 @@ public partial class ManagementSystemContext : DbContext
         modelBuilder.Entity<MstItem>(entity =>
         {
             entity.Property(e => e.Colour).HasDefaultValue("");
+            entity.Property(e => e.MaterialCurrencyId).HasDefaultValue("IDR");
             entity.Property(e => e.SupplierCode).HasDefaultValue("");
         });
 

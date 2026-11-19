@@ -9,6 +9,7 @@
       xmlns:pages="clr-namespace:ManagementSystem.WPF.UI.Pages"
       xmlns:vm="clr-namespace:ManagementSystem.WPF.UI.ViewModels"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:data0="clr-namespace:ManagementSystem.WPF.UI.Data;assembly=ManagementSystem.WPF.UI.Data"
       mc:Ignorable="d"
       d:DataContext="{d:DesignInstance pages:MstItemDetailPage, IsDesignTimeCreatable=False}"
       d:DesignHeight="450"
@@ -16,6 +17,10 @@
       Title="{Binding VM.Title, Mode=OneTime}"
       Margin="10"
       MinWidth="450">
+
+    <Page.Resources>
+        <local:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+    </Page.Resources>
 
     <Grid x:Name="MainGrid">
         <StackPanel x:Name="InputContainer">
@@ -104,6 +109,38 @@
 
             <CheckBox Content="{resx:Localization propIsBlacklist}"
                       IsChecked="{Binding VM.Data.IsBlacklist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{resx:Localization propMaterialCurrencyId}"
+                           Margin="0,5,0,5" />
+            <WrapPanel Width="210"
+                           HorizontalAlignment="Left">
+                <RadioButton Content="IDR"
+                                 GroupName="CurrencyId"
+                                 IsChecked="{Binding VM.Data.MaterialCurrencyIdEnumValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static data0:CurrencyIdEnum.IDR}}"
+                                 MinWidth="70"
+                                 Width="50"
+                                 Checked="MaterialCurrencyRadioButton_Checked"
+                                 />
+                <RadioButton Content="CNY"
+                                 GroupName="CurrencyId"
+                                 IsChecked="{Binding VM.Data.MaterialCurrencyIdEnumValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static data0:CurrencyIdEnum.CNY}}"
+                                 MinWidth="70"
+                                 Width="70"
+                                 Checked="MaterialCurrencyRadioButton_Checked" />
+                <RadioButton Content="USD"
+                                 GroupName="CurrencyId"
+                                 IsChecked="{Binding VM.Data.MaterialCurrencyIdEnumValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static data0:CurrencyIdEnum.USD}}"
+                                 MinWidth="70"
+                                 Width="70"
+                                 Checked="MaterialCurrencyRadioButton_Checked" />
+            </WrapPanel>
+
+            <TextBlock Text="{resx:Localization propMaterialPrice}" />
+            <ui:NumberBox x:Name="MaterialPriceNUD" Value="{Binding VM.Data.MaterialPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          LargeChange="0"
+                          SmallChange="0"
+                          SpinButtonPlacementMode="Hidden"
+                          MaxDecimalPlaces="{Binding VM.Data.MaterialRounding, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
 
         </StackPanel>
 

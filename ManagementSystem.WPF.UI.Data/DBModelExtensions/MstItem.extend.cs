@@ -48,5 +48,46 @@ public partial class MstItem
         }
     }
 
+    public CurrencyIdEnum MaterialCurrencyIdEnumValue
+    {
+        get
+        {
+            switch (MaterialCurrencyId)
+            {
+                case "IDR":
+                    return CurrencyIdEnum.IDR;
+                case "CNY":
+                    return CurrencyIdEnum.CNY;
+                case "USD":
+                    return CurrencyIdEnum.USD;
+                default:
+                    return CurrencyIdEnum.IDR;
+            }
+        }
+        set
+        {
+            MaterialCurrencyId = value.ToString();
+            OnPropertyChanged(nameof(MaterialCurrencyIdEnumValue));
+        }
+    }
+
+    public int MaterialRounding
+    {
+        get
+        {
+            switch (_MaterialCurrencyId)
+            {
+                case "IDR":
+                    return 0;
+                case "CNY":
+                    return 2;
+                case "USD":
+                    return 2;
+                default:
+                    return 0;
+            }
+        }
+    }
+
     public List<ItemCalc> ItemCalcs { get; set; } = null;
 }

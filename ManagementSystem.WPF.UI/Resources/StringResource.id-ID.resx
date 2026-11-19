@@ -591,4 +591,10 @@
   <data name="propPassword" xml:space="preserve">
     <value>Password</value>
   </data>
+  <data name="propMaterialCurrencyId" xml:space="preserve">
+    <value>Mata Uang Material</value>
+  </data>
+  <data name="propMaterialPrice" xml:space="preserve">
+    <value>Harga Bahan</value>
+  </data>
 </root>

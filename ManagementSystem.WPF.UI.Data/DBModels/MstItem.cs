@@ -210,4 +210,28 @@ public partial class MstItem : INotifyPropertyChanged
             OnPropertyChanged("Colour");
         }
     }
+
+    private int _MaterialPrice;
+    
+    public int MaterialPrice {
+        get {
+            return _MaterialPrice;
+        }
+        set {
+            _MaterialPrice = value;
+            OnPropertyChanged("MaterialPrice");
+        }
+    }
+
+    private string _MaterialCurrencyId = string.Empty;
+    
+    public string MaterialCurrencyId {
+        get {
+            return _MaterialCurrencyId;
+        }
+        set {
+            _MaterialCurrencyId = value;
+            OnPropertyChanged("MaterialCurrencyId");
+        }
+    }
 }

@@ -57,4 +57,10 @@ public partial class MstItem
     [StringLength(50)]
     [Unicode(false)]
     public string Colour { get; set; } = string.Empty;
+
+    public int MaterialPrice { get; set; }
+
+    [StringLength(20)]
+    [Unicode(false)]
+    public string MaterialCurrencyId { get; set; } = string.Empty;
 }

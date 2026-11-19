@@ -210,11 +210,11 @@ namespace ManagementSystem.WPF.UI.Pages
 
         private void FormatPaidNumericDisplay()
         {
-            if (paidFormatter == null)
+            if (formatter == null)
             {
-                paidFormatter = new ValidateNumberFormatter1(VM.SelectedFinanceDetail.PaidCurrencyId);
+                formatter = new ValidateNumberFormatter1(VM.SelectedFinanceDetail.PaidCurrencyId);
             }
-            paidFormatter.CurrencyId = VM.SelectedFinanceDetail.PaidCurrencyId;
+            formatter.CurrencyId = VM.SelectedFinanceDetail.PaidCurrencyId;
 
             // Detail
             SetNumberFormatter(PaidCurrencyRateNUD, formatter);
