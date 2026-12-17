@@ -72,6 +72,10 @@
                                                Icon="{ui:SymbolIcon BoxMultiple24}"
                                                TargetPageType="{x:Type pages:ItemUsagePage}" />
 
+                        <ui:NavigationViewItem Content="{resx:Localization mwPriceList}"
+                                               Icon="{ui:SymbolIcon Cart24}"
+                                               TargetPageType="{x:Type pages:PriceListPage}" />
+                        
                         <ui:NavigationViewItem Content="{resx:Localization mwPurchase}"
                                                Icon="{ui:SymbolIcon Cart24}"
                                                TargetPageType="{x:Type pages:PurchaseOrderPage}" />

@@ -597,4 +597,7 @@
   <data name="propMaterialPrice" xml:space="preserve">
     <value>Material Price</value>
   </data>
+  <data name="mwPriceList" xml:space="preserve">
+    <value>Price List</value>
+  </data>
 </root>
