@@ -600,4 +600,49 @@
   <data name="mwPriceList" xml:space="preserve">
     <value>Daftar Harga</value>
   </data>
+  <data name="mwMstPriceList" xml:space="preserve">
+    <value>Price List</value>
+  </data>
+  <data name="propPLCode" xml:space="preserve">
+    <value>Kode PL</value>
+  </data>
+  <data name="propPLName" xml:space="preserve">
+    <value>Nama PL</value>
+  </data>
+  <data name="propPLDate" xml:space="preserve">
+    <value>Tanggal PL</value>
+  </data>
+  <data name="propPLDescription" xml:space="preserve">
+    <value>Deskripsi</value>
+  </data>
+  <data name="propColour" xml:space="preserve">
+    <value>Warna</value>
+  </data>
+  <data name="propRateRMB" xml:space="preserve">
+    <value>Kurs RMB</value>
+  </data>
+  <data name="propRateUSD" xml:space="preserve">
+    <value>Kurs USD</value>
+  </data>
+  <data name="propModalIDR" xml:space="preserve">
+    <value>Modal IDR</value>
+  </data>
+  <data name="propUPPriceIDR" xml:space="preserve">
+    <value>UP Price IDR</value>
+  </data>
+  <data name="propShippingCostIDR" xml:space="preserve">
+    <value>Harga Pengiriman IDR</value>
+  </data>
+  <data name="propSellPriceIDR" xml:space="preserve">
+    <value>Harga Jual IDR</value>
+  </data>
+  <data name="propDiscountIDR" xml:space="preserve">
+    <value>Diskon IDR</value>
+  </data>
+  <data name="propItemCount" xml:space="preserve">
+    <value>Jumlah</value>
+  </data>
+  <data name="propDiscountPercentage" xml:space="preserve">
+    <value>Persen Diskon</value>
+  </data>
 </root>

@@ -1,0 +1,73 @@
+﻿<Page x:Class="ManagementSystem.WPF.UI.Pages.MstPriceListDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:resx="clr-namespace:ManagementSystem.WPF.UI.Resources"
+      xmlns:local="clr-namespace:ManagementSystem.WPF.UI"
+      xmlns:C="clr-namespace:ManagementSystem.WPF.UI.Controls"
+      xmlns:pages="clr-namespace:ManagementSystem.WPF.UI.Pages"
+      xmlns:vm="clr-namespace:ManagementSystem.WPF.UI.ViewModels"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance pages:MstPriceListDetailPage, IsDesignTimeCreatable=False}"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="{Binding VM.DetailTitle, Mode=OneTime}"
+      Margin="10"
+      MinWidth="450">
+
+    <Grid x:Name="MainGrid">
+        <StackPanel x:Name="InputContainer">
+    <TextBlock Text="{resx:Localization propSupplierCode}" />
+    <ui:TextBox Text="{Binding VM.Data.SupplierCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+    <TextBlock Text="{resx:Localization propPLCode}" />
+    <ui:TextBox Text="{Binding VM.Data.PLCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+    <TextBlock Text="{resx:Localization propPLName}" />
+    <ui:TextBox Text="{Binding VM.Data.PLName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+    <TextBlock Text="{resx:Localization propPLDescription}" />
+    <ui:TextBox Text="{Binding VM.Data.PLDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+    <TextBlock Text="{resx:Localization propColour}" />
+    <ui:TextBox Text="{Binding VM.Data.Colour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+    <TextBlock Text="{resx:Localization propPLDate}" />
+    <WrapPanel>
+        <ui:TextBox Text="{Binding VM.Data.PLDate, StringFormat='dd MMM yyyy', Mode=OneWay}" IsReadOnly="True" Margin="0,0,5,0" />
+        <ui:CalendarDatePicker Date="{Binding VM.Data.PLDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    </WrapPanel>
+
+    <TextBlock Text="{resx:Localization propRateRMB}" />
+    <ui:NumberBox Value="{Binding VM.Data.RateRMB, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="4" />
+
+    <TextBlock Text="{resx:Localization propRateUSD}" />
+    <ui:NumberBox Value="{Binding VM.Data.RateUSD, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="4" />
+
+    <TextBlock Text="{resx:Localization propModalIDR}" />
+    <ui:NumberBox Value="{Binding VM.Data.ModalIDR, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="0" />
+
+    <TextBlock Text="{resx:Localization propUPPriceIDR}" />
+    <ui:NumberBox Value="{Binding VM.Data.UPPriceIDR, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="0" />
+
+    <TextBlock Text="{resx:Localization propShippingCostIDR}" />
+    <ui:NumberBox Value="{Binding VM.Data.ShippingCostIDR, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="0" />
+
+    <TextBlock Text="{resx:Localization propSellPriceIDR}" />
+    <ui:NumberBox Value="{Binding VM.Data.SellPriceIDR, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="0" />
+
+    <TextBlock Text="{resx:Localization propDiscountPercentage}" />
+    <ui:NumberBox Value="{Binding VM.Data.DiscountPercentage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="2" />
+
+    <TextBlock Text="{resx:Localization propDiscountIDR}" />
+    <ui:NumberBox Value="{Binding VM.Data.DiscountIDR, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LargeChange="0" SmallChange="0" MaxDecimalPlaces="0" />
+</StackPanel>
+
+        <Viewbox x:Name="MessageBox" Stretch="None" VerticalAlignment="Top" Margin="0,10,0,0">
+            <Frame x:Name="MessageFrame"
+                   Visibility="Collapsed" />
+        </Viewbox>
+    </Grid>
+</Page>

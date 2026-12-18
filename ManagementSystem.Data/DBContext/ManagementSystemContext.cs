@@ -51,6 +51,8 @@ public partial class ManagementSystemContext : DbContext
 
     public virtual DbSet<StockSummary> StockSummaries { get; set; }
 
+public virtual DbSet<MstPriceList> MstPriceLists { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<FinanceDetail>(entity =>

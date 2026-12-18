@@ -92,6 +92,10 @@ public partial class App : Application
             _ = services.AddSingleton<SettingPage>();
             _ = services.AddSingleton<SettingViewModel>();
 
+_ = services.AddSingleton<MstPriceListPage>();
+_ = services.AddSingleton<MstPriceListViewModel>();
+_ = services.AddTransient<MstPriceListDetailPage>();
+
             //// All other pages and view models
             //_ = services.AddTransientFromNamespace("Wpf.Ui.Gallery.Views", GalleryAssembly.Asssembly);
             //_ = services.AddTransientFromNamespace(

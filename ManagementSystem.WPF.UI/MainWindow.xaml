@@ -55,6 +55,10 @@
                                                Icon="{ui:SymbolIcon BookTemplate20}"
                                                TargetPageType="{x:Type pages:ProjectTemplatePage}" />
                         
+                        <ui:NavigationViewItem Content="{resx:Localization mwMstPriceList}"
+                                                Icon="{ui:SymbolIcon Money24}"
+                                                TargetPageType="{x:Type pages:MstPriceListPage}" />
+                                                
                     </ui:NavigationViewItem.MenuItems>
                     
                 </ui:NavigationViewItem>
@@ -72,10 +76,6 @@
                                                Icon="{ui:SymbolIcon BoxMultiple24}"
                                                TargetPageType="{x:Type pages:ItemUsagePage}" />
 
-                        <ui:NavigationViewItem Content="{resx:Localization mwPriceList}"
-                                               Icon="{ui:SymbolIcon Cart24}"
-                                               TargetPageType="{x:Type pages:PriceListPage}" />
-                        
                         <ui:NavigationViewItem Content="{resx:Localization mwPurchase}"
                                                Icon="{ui:SymbolIcon Cart24}"
                                                TargetPageType="{x:Type pages:PurchaseOrderPage}" />

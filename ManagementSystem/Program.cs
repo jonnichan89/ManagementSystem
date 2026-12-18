@@ -31,6 +31,7 @@ builder.Services.AddScoped<ProjectSalesOrderService>();
 builder.Services.AddScoped<FinanceService>();
 builder.Services.AddScoped<ItemCalcService>();
 builder.Services.AddScoped<ItemAdjustmentService>();
+builder.Services.AddScoped<MstPriceListService>();
 
 builder.Services
     .AddControllers(options =>
